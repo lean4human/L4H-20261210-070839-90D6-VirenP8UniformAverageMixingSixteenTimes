@@ -1,0 +1,111 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $P_8=P_{q-1}$ for $q=9$. Its vertices are $0,\\dots,7$.",
+      "id": "path-indexing",
+      "lean_fragment": "/-- The adjacency matrix of the path on the consecutively indexed vertices `0, …, 7`. -/\ndef VirenP8Target.adjacency : Matrix (Fin 8) (Fin 8) ℂ :=",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $A$ be the adjacency matrix of $P_8$, with $A_{uv}=1$ when $|u-v|=1$ and $A_{uv}=0$ otherwise.",
+      "id": "path-adjacency",
+      "lean_fragment": "def VirenP8Target.adjacency : Matrix (Fin 8) (Fin 8) ℂ :=\n  Matrix.of fun u v => if u.val + 1 = v.val ∨ v.val + 1 = u.val then 1 else 0",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For a real time $t$, the continuous-time quantum walk is $U(t)=\\exp(itA)$, where $i$ is the imaginary unit and $\\exp$ is the matrix exponential. Its mixing matrix has entries $M(t)_{uv}=|U(t)_{uv}|^2$.",
+      "id": "walk-and-mixing",
+      "lean_fragment": "Complex.normSq (NormedSpace.exp (((t : ℂ) * Complex.I) • VirenP8Target.adjacency) u v)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Do fewer than $17$ times suffice for exact uniform average mixing on $P_8$? Is there a nonempty finite set $S\\subset(0,\\infty)$ of distinct times with $|S|\\le 16$",
+      "id": "finite-positive-support",
+      "lean_fragment": "∃ (s : Finset ℝ) (w : ℝ → ℝ), s.Nonempty ∧ s.card ≤ 16 ∧\n    (∀ t ∈ s, 0 < t ∧ 0 < w t)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a real weight function $w\\colon\\mathbb{R}\\to\\mathbb{R}$ such that $w(t)>0$ for every $t\\in S$, $\\sum_{t\\in S}w(t)=1$",
+      "id": "positive-normalized-weights",
+      "lean_fragment": "∃ (s : Finset ℝ) (w : ℝ → ℝ), s.Nonempty ∧ s.card ≤ 16 ∧\n    (∀ t ∈ s, 0 < t ∧ 0 < w t) ∧ (∑ t ∈ s, w t) = 1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every ordered pair of vertices $u,v$,\n\n$$\\sum_{t\\in S} w(t)\\,M(t)_{uv}=\\frac{1}{8}.$$",
+      "id": "simultaneous-uniformity",
+      "lean_fragment": "∀ u v : Fin 8, (∑ t ∈ s, w t *\n      Complex.normSq (NormedSpace.exp (((t : ℂ) * Complex.I) • VirenP8Target.adjacency) u v)) =\n        1 / 8",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The paper allows Borel probability measures on real times. The target asks for a finitely supported law whose support consists of strictly positive real times.",
+      "id": "atomic-probability-law",
+      "lean_fragment": "∃ (s : Finset ℝ) (w : ℝ → ℝ), s.Nonempty ∧ s.card ≤ 16 ∧\n    (∀ t ∈ s, 0 < t ∧ 0 < w t) ∧ (∑ t ∈ s, w t) = 1 ∧\n    ∀ u v : Fin 8, (∑ t ∈ s, w t *\n      Complex.normSq (NormedSpace.exp (((t : ℂ) * Complex.I) • VirenP8Target.adjacency) u v)) =\n        1 / 8",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-7b9f8b1b8d70fad3c3d4ae8ca5cb3b4ad6928292",
+  "reading": {
+    "en": {
+      "contribution": "The frozen proposition expresses sufficiency by a single positive-time atomic probability law with at most sixteen atoms. Its averaged matrix has all 64 entries equal to one eighth.",
+      "credit": "Shourya Viren posed the question and certified the 17-time law in arXiv:2612.12347v1, Theorem 1.1 and Appendix A, Table 6. The at-most-sixteen result is TrureTuring’s D5.S3.Quantum.Walks.VirenP8.Support.result at c3ae0a23f40c23701aa24715c370ab49419de14b.",
+      "motivation": "Viren’s Theorem 1.1 gives an exact 17-time certificate for the eight-vertex path. Section 7 asks whether fewer sampling times suffice for the same uniform average.",
+      "statement": "Do fewer than $17$ times suffice for exact uniform average mixing on $P_8$? Is there a nonempty finite set $S\\subset(0,\\infty)$ of distinct times with $|S|\\le 16$ and a real weight function $w\\colon\\mathbb{R}\\to\\mathbb{R}$ such that $w(t)>0$ for every $t\\in S$, $\\sum_{t\\in S}w(t)=1$, and for every ordered pair of vertices $u,v$,\n\n$$\\sum_{t\\in S} w(t)\\,M(t)_{uv}=\\frac{1}{8}.$$",
+      "title": "Uniform average mixing on the eight-vertex path with fewer than seventeen times"
+    },
+    "zh": {
+      "contribution": "冻结命题要求一个至多有 16 个正实数时刻的原子概率分布。该分布须同时使 64 个有序顶点对的平均混合条目精确等于八分之一。",
+      "credit": "Shourya Viren 在 arXiv:2612.12347v1 第 7 节提出问题，并在定理 1.1 及附录 A 表 6 给出 17 时刻证书。至多 16 个时刻的结果属于 TrureTuring 在 c3ae0a23f40c23701aa24715c370ab49419de14b 的声明 D5.S3.Quantum.Walks.VirenP8.Support.result。",
+      "motivation": "Viren 的定理 1.1 给出八顶点路径的 17 时刻精确证书。第 7 节询问能否用更少的时刻实现同一个均匀平均混合矩阵。",
+      "statement": "少于 $17$ 个时刻是否足以使 $P_8$ 实现精确的均匀平均混合？是否存在非空有限时刻集 $S\\subset(0,\\infty)$，其中各个时刻互异且 $|S|\\le 16$，以及实值权重函数 $w\\colon\\mathbb{R}\\to\\mathbb{R}$，使得对每个 $t\\in S$ 都有 $w(t)>0$，满足 $\\sum_{t\\in S}w(t)=1$，且对每一对有序顶点 $u,v$ 都有下式成立？\n\n$$\\sum_{t\\in S} w(t)\\,M(t)_{uv}=\\frac{1}{8}.$$",
+      "title": "八顶点路径能否用少于十七个时刻实现均匀平均混合"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-070839-90D6-VirenP8UniformAverageMixingSixteenTimes",
+  "review_scope": {
+    "boundary_cases": "The endpoint and diagonal entries occur in the vertex quantifiers. The cardinality bound includes sixteen, and the time condition excludes zero.",
+    "correspondence": {
+      "conclusion": "The weighted average equals one eighth at every ordered vertex pair of the eight-vertex path.",
+      "correspondence": "Interpret the support and normalized weights as a finite sum of weighted Dirac measures on the real times. Equation (1.2) then gives the finite sums of entries of the same mixing matrix.",
+      "definitions": "Sections 1.1 and 1.2 define the adjacency walk, entrywise squared modulus, probability average and path parameter q=n+1.",
+      "hypotheses": "The frozen original specifies a nonempty finite set of at most sixteen distinct positive real times and strictly positive weights summing to one.",
+      "reviewer": "site-review-GFakFFkwSBHUEfzoL7lY99LbhocL2YRNEC-k1G5wFBU",
+      "scope": "Section 7’s q=9 sufficiency clause receives an affirmative witness in the paper’s real-time domain. The preceding clause asks for the exact minimum.",
+      "source_statement": "The second item of Section 7 asks in its sufficiency clause whether fewer than seventeen times suffice for q=9."
+    },
+    "dependencies": "The target uses Mathlib finite matrices, the real and complex fields, matrix exponentiation, Complex.normSq and finite sums. The separate proof cites the pinned TrureTuring declaration.",
+    "domains": "Vertex indices are Fin 8. Adjacency and the walk are complex matrices, while times, weights and squared entry norms are real.",
+    "nonvacuity": "The finset is nonempty and its positive weights sum to one. The same law must satisfy all 64 ordered-pair equalities.",
+    "preparer": "site-publication-7b9f8b1b8d70fad3c3d4ae8ca5cb3b4ad6928292",
+    "reviewer": "site-review-GFakFFkwSBHUEfzoL7lY99LbhocL2YRNEC-k1G5wFBU",
+    "source_sha256": "91d9fa619becc630e642408f1f308c8ee19b18df1a9832c7489ae1acf9586517",
+    "target_digest": "8a92d076f7ea9c5ab78e0769b1bf0773d4eea508586745bfedcd4f5240651df6"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Shourya Viren"
+    ],
+    "locator": "arXiv:2612.12347v1, §7, second item, the clause asking whether fewer than 17 times suffice for q = 9 (#S7.p3.1). The definitions are in §1.1, equations (1.1)–(1.3).",
+    "path": "README.md",
+    "prior_credit": "Shourya Viren poses the question in §7. Theorem 1.1 and Appendix A certify uniform average mixing on P₈ using 17 distinct positive rational times. The TrureTuring team proves that at most 16 distinct positive real times suffice in D5.S3.Quantum.Walks.VirenP8.Support.result at c3ae0a23f40c23701aa24715c370ab49419de14b. The exact minimum support size is a separate question in §7.",
+    "revision": "7b9f8b1b8d70fad3c3d4ae8ca5cb3b4ad6928292",
+    "sha256": "91d9fa619becc630e642408f1f308c8ee19b18df1a9832c7489ae1acf9586517"
+  },
+  "source_digest": "91d9fa619becc630e642408f1f308c8ee19b18df1a9832c7489ae1acf9586517",
+  "sources": {
+    "README.md": {
+      "sha256": "91d9fa619becc630e642408f1f308c8ee19b18df1a9832c7489ae1acf9586517"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\nopen scoped BigOperators\n\n/-- The adjacency matrix of the path on the consecutively indexed vertices `0, …, 7`. -/\ndef VirenP8Target.adjacency : Matrix (Fin 8) (Fin 8) ℂ :=\n  Matrix.of fun u v => if u.val + 1 = v.val ∨ v.val + 1 = u.val then 1 else 0\n\n/-- Fewer than seventeen positive real times suffice for exact uniform average mixing on `P₈`. -/\ndef wishpool_target_prop : Prop :=\n  ∃ (s : Finset ℝ) (w : ℝ → ℝ), s.Nonempty ∧ s.card ≤ 16 ∧\n    (∀ t ∈ s, 0 < t ∧ 0 < w t) ∧ (∑ t ∈ s, w t) = 1 ∧\n    ∀ u v : Fin 8, (∑ t ∈ s, w t *\n      Complex.normSq (NormedSpace.exp (((t : ℂ) * Complex.I) • VirenP8Target.adjacency) u v)) =\n        1 / 8\n",
+    "state": "preparing",
+    "target_digest": "8a92d076f7ea9c5ab78e0769b1bf0773d4eea508586745bfedcd4f5240651df6"
+  },
+  "target_id": "proposition"
+}
