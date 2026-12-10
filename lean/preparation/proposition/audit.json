@@ -1,0 +1,97 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Both endpoints, labeled 0 and 7, and every interior vertex belong to Fin 8.",
+      "clause": "path-indexing",
+      "conclusion": "The adjacency type and the entrywise equality use the same eight-element vertex domain.",
+      "definitions": "Section 1.2 uses q=n+1 for P_n. At q=9, Fin 8 labels the eight path vertices by 0 through 7.",
+      "dependencies": "Mathlib finite indices and matrices express the path specified in Section 1.2.",
+      "hypotheses": "The q=9 clause of Section 7 fixes the graph to the eight-vertex path.",
+      "nonvacuity": "Fin 8 contains eight vertices, so universal entrywise uniformity imposes 64 equalities.",
+      "quantifiers": "The graph size is fixed first. The final equality ranges independently over both vertex indices in Fin 8.",
+      "scope_and_credit": "The specialization q=9 comes from Viren’s support-size question in Section 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The diagonal is zero. Vertices 0 and 7 have one neighbor each, respectively 1 and 6.",
+      "clause": "path-adjacency",
+      "conclusion": "The matrix entries are one at consecutive vertices and zero at every other pair.",
+      "definitions": "For indices from 0 through 7, absolute difference one means one is the successor of the other.",
+      "dependencies": "The walk of Section 1.1 uses graph adjacency, represented here by a matrix of complex zeros and ones.",
+      "hypotheses": "The condition uses the ordinary natural-number values of the bounded indices, without modular wraparound.",
+      "nonvacuity": "The endpoint edges and interior edges are present in this concrete eight-vertex path.",
+      "quantifiers": "The definition gives an adjacency entry for each ordered pair of indices of the fixed path.",
+      "scope_and_credit": "The definition fixes a labeling of the unweighted path in Viren’s Theorem 1.1 and Section 7.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The exponential exists at every real time. Membership in the target support requires a strictly positive time.",
+      "clause": "walk-and-mixing",
+      "conclusion": "Complex.normSq of the resulting entry is the real squared modulus in equation (1.1).",
+      "definitions": "Lean scales the matrix by the complex number (t : ℂ) times Complex.I and then takes the matrix exponential.",
+      "dependencies": "Mathlib provides NormedSpace.exp on square complex matrices and Complex.normSq on their entries.",
+      "hypotheses": "The fixed adjacency is real and symmetric, and real time is coerced to the complex scalar field.",
+      "nonvacuity": "The squared modulus is defined at each entry, including entries whose complex value vanishes.",
+      "quantifiers": "Each mixing entry is defined for a given real time and ordered vertex pair. The target uses the chosen support times.",
+      "scope_and_credit": "Viren’s Section 1.1 gives the walk and mixing definitions, with the same positive sign in the exponent.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The bound includes sixteen and smaller positive cardinalities. The support excludes time zero.",
+      "clause": "finite-positive-support",
+      "conclusion": "For an integer support size, at most sixteen expresses the fewer-than-seventeen bound in Section 7.",
+      "definitions": "Finset ℝ represents a finite set of distinct real values. Its cardinality counts selected times.",
+      "dependencies": "Finite-set cardinality and the strict real order encode the count and time restriction.",
+      "hypotheses": "The support is nonempty, its cardinality is at most sixteen, and its times are strictly above zero.",
+      "nonvacuity": "The nonempty condition requires a genuine chosen time, and normalization forces positive total mass.",
+      "quantifiers": "A single support is chosen existentially, and every member is required to be a positive real time.",
+      "scope_and_credit": "Viren asks for sufficiency in Section 7. Frozen positive support yields a witness in the paper’s real-time domain.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Terms of weight zero are absent from the support. The function’s values off the support are unconstrained.",
+      "clause": "positive-normalized-weights",
+      "conclusion": "The selected atoms and their weights form a probability law with unit total mass.",
+      "definitions": "The function on real times supplies a weight at each chosen support point.",
+      "dependencies": "The finite sum and strict real order implement the probability law averaged in equation (1.2).",
+      "hypotheses": "Each selected weight is strictly positive, and the sum over the finite support equals one.",
+      "nonvacuity": "An empty sum has mass zero, while the normalization requires the selected atoms to carry mass one.",
+      "quantifiers": "One real weight function is chosen with the support before the universal vertex quantifiers.",
+      "scope_and_credit": "Viren defines probability averaging and certifies a 17-atom law. The frozen target imposes the 16-atom bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The quantifiers cover diagonals, both orders of off-diagonal pairs and the endpoints.",
+      "clause": "simultaneous-uniformity",
+      "conclusion": "Each entry equals the real number one eighth, which gives equation (1.3) for eight vertices.",
+      "definitions": "The finite sum is the (u,v) entry of the atomic average of M(t), whose entries are squared complex moduli.",
+      "dependencies": "Equations (1.1)–(1.3) supply the mixing and average. Lean uses finite sums for the atomic measure.",
+      "hypotheses": "The support and the normalized positive weights from the preceding conjuncts enter the equality at every pair.",
+      "nonvacuity": "One normalized law must satisfy 64 exact real equalities, one for every ordered pair.",
+      "quantifiers": "Both vertex quantifiers follow the existential choice of support and weights, so a single law serves every pair.",
+      "scope_and_credit": "Viren asks about exact uniform mixing. The fixed TrureTuring declaration supplies the sixteen-point upper bound.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Section 1.1 permits zero and folds negative times by evenness. The frozen witness is strictly positive.",
+      "clause": "atomic-probability-law",
+      "conclusion": "The formula for integrating against an atomic measure yields the weighted sum at each entry of J/8.",
+      "definitions": "The Borel law on real time is the sum of Dirac measures at the selected times, scaled by their weights.",
+      "dependencies": "The finite-atom form of equation (1.2) supplies the reduction from integration to the entrywise sum.",
+      "hypotheses": "Strictly positive weights of total mass one form a probability law. Every positive time is real.",
+      "nonvacuity": "Nonempty support and unit mass give a Borel probability law, with positive mass at every chosen time.",
+      "quantifiers": "One finite positive-time support and one set of weights determine the average at all vertex pairs.",
+      "scope_and_credit": "The positive-time witness answers Viren’s existential sufficiency question. The exact minimum is a separate question.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "fc16d4c985831f5efd5b7bc53f2557d16151a4953f6d21f25a27639477df3378",
+  "repository": "lean4human/L4H-20261210-070839-90D6-VirenP8UniformAverageMixingSixteenTimes",
+  "reviewer_operation": "site-review-GFakFFkwSBHUEfzoL7lY99LbhocL2YRNEC-k1G5wFBU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "Section 7 asks whether fewer than seventeen times suffice for q=9. Sections 1.1–1.2 and equations (1.1)–(1.3) give the walk and average. The frozen manuscript and Lean specify the eight-vertex path and one nonempty finite set of at most sixteen distinct strictly positive real times. One positive normalized weight function applies to every ordered pair, with exact entry value one eighth. The strict positivity of the times is an explicit specialization of the paper’s real-time domain and provides an affirmative witness in that domain. The preceding clause of Section 7 asks for the exact minimum.",
+  "source_digest": "91d9fa619becc630e642408f1f308c8ee19b18df1a9832c7489ae1acf9586517",
+  "target_id": "proposition"
+}
