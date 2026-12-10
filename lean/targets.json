@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261210-070839-90D6-VirenP8UniformAverageMixingSixteenTimes",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Do fewer than $17$ times suffice for exact uniform average mixing on $P_8$? Is there a nonempty finite set $S\\subset(0,\\infty)$ of distinct times with $|S|\\le 16$ and a real weight function $w\\colon\\mathbb{R}\\to\\mathbb{R}$ such that $w(t)>0$ for every $t\\in S$, $\\sum_{t\\in S}w(t)=1$, and for every ordered pair of vertices $u,v$,\n\n$$\\sum_{t\\in S} w(t)\\,M(t)_{uv}=\\frac{1}{8}.$$",
+          "title": "Uniform average mixing on the eight-vertex path with fewer than seventeen times",
+          "value": "Using fewer sampling times reduces the number of atoms in an exact observation-time law. The same law must preserve the uniform transition probabilities for all 64 ordered vertex pairs."
+        },
+        "zh": {
+          "statement": "少于 $17$ 个时刻是否足以使 $P_8$ 实现精确的均匀平均混合？是否存在非空有限时刻集 $S\\subset(0,\\infty)$，其中各个时刻互异且 $|S|\\le 16$，以及实值权重函数 $w\\colon\\mathbb{R}\\to\\mathbb{R}$，使得对每个 $t\\in S$ 都有 $w(t)>0$，满足 $\\sum_{t\\in S}w(t)=1$，且对每一对有序顶点 $u,v$ 都有下式成立？\n\n$$\\sum_{t\\in S} w(t)\\,M(t)_{uv}=\\frac{1}{8}.$$",
+          "title": "八顶点路径能否用少于十七个时刻实现均匀平均混合",
+          "value": "减少采样时刻可降低精确观测时间分布的原子数。同一个分布须使全部 64 对有序顶点的平均转移概率保持均匀。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Shourya Viren"
+        ],
+        "locator": "arXiv:2612.12347v1, §7, second item, the clause asking whether fewer than 17 times suffice for q = 9 (#S7.p3.1). The definitions are in §1.1, equations (1.1)–(1.3).",
+        "path": "README.md",
+        "prior_credit": "Shourya Viren poses the question in §7. Theorem 1.1 and Appendix A certify uniform average mixing on P₈ using 17 distinct positive rational times. The TrureTuring team proves that at most 16 distinct positive real times suffice in D5.S3.Quantum.Walks.VirenP8.Support.result at c3ae0a23f40c23701aa24715c370ab49419de14b. The exact minimum support size is a separate question in §7.",
+        "revision": "7b9f8b1b8d70fad3c3d4ae8ca5cb3b4ad6928292",
+        "sha256": "91d9fa619becc630e642408f1f308c8ee19b18df1a9832c7489ae1acf9586517"
+      },
+      "state": "preparing",
+      "target_digest": "8a92d076f7ea9c5ab78e0769b1bf0773d4eea508586745bfedcd4f5240651df6"
+    }
+  }
 }
