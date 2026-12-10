@@ -24,6 +24,30 @@
           "value": "减少采样时刻可降低精确观测时间分布的原子数。同一个分布须使全部 64 对有序顶点的平均转移概率保持均匀。"
         }
       },
+      "review": {
+        "boundary_cases": "The endpoint and diagonal entries occur in the vertex quantifiers. The cardinality bound includes sixteen, and the time condition excludes zero.",
+        "correspondence": {
+          "conclusion": "The weighted average equals one eighth at every ordered vertex pair of the eight-vertex path.",
+          "correspondence": "Interpret the support and normalized weights as a finite sum of weighted Dirac measures on the real times. Equation (1.2) then gives the finite sums of entries of the same mixing matrix.",
+          "definitions": "Sections 1.1 and 1.2 define the adjacency walk, entrywise squared modulus, probability average and path parameter q=n+1.",
+          "hypotheses": "The frozen original specifies a nonempty finite set of at most sixteen distinct positive real times and strictly positive weights summing to one.",
+          "reviewer": "site-review-GFakFFkwSBHUEfzoL7lY99LbhocL2YRNEC-k1G5wFBU",
+          "scope": "Section 7’s q=9 sufficiency clause receives an affirmative witness in the paper’s real-time domain. The preceding clause asks for the exact minimum.",
+          "source_statement": "The second item of Section 7 asks in its sufficiency clause whether fewer than seventeen times suffice for q=9."
+        },
+        "dependencies": "The target uses Mathlib finite matrices, the real and complex fields, matrix exponentiation, Complex.normSq and finite sums. The separate proof cites the pinned TrureTuring declaration.",
+        "domains": "Vertex indices are Fin 8. Adjacency and the walk are complex matrices, while times, weights and squared entry norms are real.",
+        "evidence": {
+          "audit_sha256": "09e550dbc5663259a27ea4f55400d144a2dd37feed6fa3b287339e8c5f9f6d46",
+          "owner_pull_request": 1,
+          "proposal_sha256": "fc16d4c985831f5efd5b7bc53f2557d16151a4953f6d21f25a27639477df3378"
+        },
+        "nonvacuity": "The finset is nonempty and its positive weights sum to one. The same law must satisfy all 64 ordered-pair equalities.",
+        "preparer": "site-publication-7b9f8b1b8d70fad3c3d4ae8ca5cb3b4ad6928292",
+        "reviewer": "site-review-GFakFFkwSBHUEfzoL7lY99LbhocL2YRNEC-k1G5wFBU",
+        "source_sha256": "91d9fa619becc630e642408f1f308c8ee19b18df1a9832c7489ae1acf9586517",
+        "target_digest": "8a92d076f7ea9c5ab78e0769b1bf0773d4eea508586745bfedcd4f5240651df6"
+      },
       "source": {
         "authors": [
           "Shourya Viren"
@@ -34,7 +58,7 @@
         "revision": "7b9f8b1b8d70fad3c3d4ae8ca5cb3b4ad6928292",
         "sha256": "91d9fa619becc630e642408f1f308c8ee19b18df1a9832c7489ae1acf9586517"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "8a92d076f7ea9c5ab78e0769b1bf0773d4eea508586745bfedcd4f5240651df6"
     }
   }
